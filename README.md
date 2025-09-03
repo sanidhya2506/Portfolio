@@ -8,7 +8,7 @@ Welcome to my GitHub! I'm a **B.Tech CSE student (2023–2027)** passionate abou
 
 ## 🧠 **About Me**  
 
-- 🎓 **Computer Science & Engineering Student** @ Bikaner Techincal University (2023–2027)  
+- 🎓 **Computer Science & Engineering Student** @Bikaner Techincal University (2023–2027)  
 - 🏆 **State Rank:** 199th in Rajasthan Board (Class 12)  
 - 💡 Enthusiastic about **AI-driven applications**, **responsive web design**, and **efficient algorithms**  
 - 📚 Currently exploring **ML model development**, **Image Processing**, and **DSA mastery**  
