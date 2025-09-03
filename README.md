@@ -2,7 +2,7 @@
 
 Welcome to my GitHub! I'm a **B.Tech CSE student (2023–2027)** passionate about **Machine Learning**, **Web Development**, and **Problem Solving**. I love building real-world projects, exploring AI, and improving my coding skills every day.  
 
-🔗 **Portfolio:** [sanidhya2506.github.io/MyPortfolio](https://sanidhya2506.github.io/MyPortfolio/)  
+🔗 **Portfolio:** [sanidhya2506.github.io/MyPortfolio](https://sanidhya2506.github.io/Portfolio/)  
 
 ---
 
