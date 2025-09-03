@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanidhya Sharma Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #fca311;
+            --dark-bg: #111827;
+            --dark-text: #e5e7eb;
+            --dark-card: #1f2937;
+            --dark-border: #4b5563;
+            --dark-header-bg: #111827b3;
+            --dark-shadow: rgba(0,0,0,0.1);
+
+            --light-bg: #f3f4f6;
+            --light-text: #1f2937;
+            --light-card: #ffffff;
+            --light-border: #d1d5db;
+            --light-header-bg: #f3f4f6b3;
+            --light-shadow: rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .theme-dark {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        .theme-dark .card, .theme-dark .contact-form-bg {
+            background-color: var(--dark-card);
+            box-shadow: 0 4px 6px var(--dark-shadow);
+        }
+        .theme-dark .header-bg {
+            background-color: var(--dark-header-bg);
+        }
+        .theme-dark .nav-link, .theme-dark .mobile-menu a, .theme-dark .icon-link, .theme-dark .footer-text {
+            color: var(--dark-text);
+        }
+        .theme-dark .timeline::after {
+            background-color: var(--dark-border);
+        }
+        .theme-dark .timeline-container::after {
+            background-color: var(--dark-border);
+        }
+
+        .theme-light {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+        .theme-light .card, .theme-light .contact-form-bg {
+            background-color: var(--light-card);
+            box-shadow: 0 4px 6px var(--light-shadow);
+        }
+        .theme-light .header-bg {
+            background-color: var(--light-header-bg);
+        }
+        .theme-light .nav-link, .theme-light .mobile-menu a, .theme-light .icon-link, .theme-light .footer-text {
+            color: var(--light-text);
+        }
+        .theme-light .timeline::after {
+            background-color: var(--light-border);
+        }
+        .theme-light .timeline-container::after {
+            background-color: var(--light-border);
+        }
+
+        /* Common styles for both themes */
+        .primary-color { color: var(--primary-color); }
+        .bg-primary-color { background-color: var(--primary-color); }
+        .hover-primary:hover { color: var(--primary-color); }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        .theme-light ::-webkit-scrollbar-track {
+            background: var(--light-bg);
+        }
+
+        .typing-cursor::after {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            margin-left: 2px;
+            background-color: var(--primary-color);
+            animation: blink-caret 0.75s step-end infinite;
+        }
+        @keyframes blink-caret {
+            from, to { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            border: 4px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -16px; }
+        .content {
+            padding: 20px 30px;
+            position: relative;
+            border-radius: 6px;
+        }
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .right { left: 0%; }
+            .left::after, .right::after { left: 15px; }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm shadow-lg header-bg transition-colors">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold hover-primary transition-colors">
+    <span class="primary-color">Sanidhya Sharma</span>
+</a>
+
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link hover-primary transition-colors">Home</a>
+                <a href="#about" class="nav-link hover-primary transition-colors">About</a>
+                <a href="#skills" class="nav-link hover-primary transition-colors">Skills</a>
+                <a href="#projects" class="nav-link hover-primary transition-colors">Projects</a>
+                <a href="#education" class="nav-link hover-primary transition-colors">Education</a>
+                <a href="#contact" class="nav-link hover-primary transition-colors">Contact</a>
+                <button id="theme-toggle" class="p-2 rounded-full hover-primary transition-colors">
+                    <i id="theme-icon" class="fas fa-sun text-xl"></i>
+                </button>
+            </div>
+            <div class="md:hidden flex items-center space-x-4">
+                <button id="theme-toggle-mobile" class="p-2 rounded-full hover-primary transition-colors">
+                    <i id="theme-icon-mobile" class="fas fa-sun text-xl"></i>
+                </button>
+                <button id="mobile-menu-btn" class="text-gray-200 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden p-4 card mobile-menu">
+            <a href="#home" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">Home</a>
+            <a href="#about" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">About</a>
+            <a href="#skills" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">Skills</a>
+            <a href="#projects" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">Projects</a>
+            <a href="#education" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">Education</a>
+            <a href="#contact" class="block py-2 text-center text-lg hover:bg-gray-700 rounded nav-link">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-16">
+
+        <section id="home" class="min-h-screen flex items-center justify-center pt-24 fade-in">
+<div class="text-center">
+<h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight mb-4">Hello, I'm <span class="primary-color">Sanidhya Sharma</span></h1>
+<p id="typed-text" class="text-lg md:text-2xl text-gray-400 mb-8"></p>
+<div class="flex justify-center space-x-6">
+<a href="https://github.com/sanidhya2506" target="_blank" rel="noopener noreferrer" class="icon-link text-gray-400 hover-primary transition-colors"><i class="fab fa-github text-3xl"></i></a>
+<a href="https://www.linkedin.com/in/sanidhya-sharma-22ba91237/" target="_blank" rel="noopener noreferrer" class="icon-link text-gray-400 hover-primary transition-colors"><i class="fab fa-linkedin text-3xl"></i></a>
+<a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="icon-link text-gray-400 hover-primary transition-colors"><i class="fab fa-twitter text-3xl"></i></a>
+</div>
+</div>
+</section>
+
+        <section id="about" class="py-20 fade-in">
+    <h2 class="text-3xl font-bold text-center mb-10">About Me</h2>
+    <div class="flex flex-col md:flex-row items-center md:space-x-12 p-8 rounded-lg card">
+        <div class="mb-6 md:mb-0">
+            <img src="https://placehold.co/300x300/1f2937/d1d5db?text=Sanidhya" alt="Profile Picture" class="rounded-full w-48 h-48 md:w-64 md:h-64 object-cover border-4 border-primary-color shadow-lg">
+        </div>
+        <div class="text-center md:text-left">
+            <p class="text-lg leading-relaxed mb-6">
+                I am a passionate B.Tech student specializing in Machine Learning, Web Development, and Problem Solving. I work on projects involving AI, Image Processing, and full-stack web applications. Always eager to learn, I thrive on challenging tasks and building impactful solutions.
+            </p>
+            <!-- Updated CV link -->
+            <a href="https://drive.google.com/file/d/1ygX2G-bZmg9arF1X1Y6yzczno6Q2F4ij/view" target="_blank" class="inline-block bg-primary-color text-gray-900 font-bold py-3 px-8 rounded-full shadow-lg hover:scale-105 transition-transform duration-300">
+                Download CV
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="py-20 fade-in">
+    <h2 class="text-3xl font-bold text-center mb-10">Skills</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fab fa-python text-5xl text-yellow-400 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Python</h3>
+            <p class="text-gray-400">ML, Data Analysis, Scripting</p>
+        </div>
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fas fa-code text-5xl text-blue-500 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">C/C++</h3>
+            <p class="text-gray-400">DSA, System Programming</p>
+        </div>
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fab fa-github text-5xl text-gray-500 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Git & GitHub</h3>
+            <p class="text-gray-400">Version Control & Collaboration</p>
+        </div>
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fas fa-robot text-5xl text-pink-500 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Machine Learning</h3>
+            <p class="text-gray-400">ML Models, Image Processing</p>
+        </div>
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fas fa-project-diagram text-5xl text-orange-500 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">DSA</h3>
+            <p class="text-gray-400">Problem Solving & Algorithms</p>
+        </div>
+        <div class="p-6 rounded-lg card text-center">
+            <i class="fas fa-laptop-code text-5xl text-blue-500 mb-4"></i>
+            <h3 class="text-2xl font-semibold mb-2">Frontend Development</h3>
+            <p class="text-gray-400">HTML, CSS & JavaScript</p>
+        </div>
+    </div>
+</section>
+
+                
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 fade-in">
+    <h2 class="text-3xl font-bold text-center mb-10">Recent Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="rounded-lg overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 card">
+            <img src="https://placehold.co/600x400/1f2937/d1d5db?text=MyMatcha" alt="MyMatcha" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <h3 class="text-2xl font-semibold mb-2">MyMatcha</h3>
+                <p class="text-gray-400 mb-4">BL Drama recommendation model using Python & ML techniques.</p>
+                <div class="flex space-x-4">
+                    <a href="https://github.com/sanidhya2506/MyMatcha" target="_blank" class="inline-block primary-color hover:underline transition-colors">
+                        <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-lg overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 card">
+            <img src="https://placehold.co/600x400/1f2937/d1d5db?text=Rajwadi+Majisa" alt="Rajwadi Majisa" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <h3 class="text-2xl font-semibold mb-2">Rajwadi Majisa</h3>
+                <p class="text-gray-400 mb-4">Frontend project reflecting Rajasthani culture and heritage.</p>
+                <div class="flex space-x-4">
+                    <a href="https://github.com/sanidhya2506/rajwadi-majisa" target="_blank" class="inline-block primary-color hover:underline transition-colors">
+                        <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-lg overflow-hidden shadow-xl transform transition-transform duration-300 hover:scale-105 card">
+            <img src="https://placehold.co/600x400/1f2937/d1d5db?text=DSA+Practice" alt="DSA Practice" class="w-full h-48 object-cover">
+            <div class="p-6">
+                <h3 class="text-2xl font-semibold mb-2">DSA Practice</h3>
+                <p class="text-gray-400 mb-4">A daily log of Data Structures and Algorithms problems solved on GFG and LeetCode.</p>
+                <div class="flex space-x-4">
+                    <a href="https://github.com/sanidhya2506/dsa-practice" target="_blank" class="inline-block primary-color hover:underline transition-colors">
+                        <i class="fab fa-github mr-1"></i> Code
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <section id="education" class="py-20 fade-in">
+            <h2 class="text-3xl font-bold text-center mb-10">Education</h2>
+            <div class="timeline">
+                <div class="timeline-container left fade-in">
+                    <div class="content card">
+                        <h3 class="text-xl font-bold mb-1">B.Tech in Computer Science & Engineering</h3>
+                        <p class="text-gray-400 text-sm">Bundelkhand University, Jhansi — 2023-2027 (Expected)</p>
+                        <p class="mt-2 text-gray-300">
+                            Focused on Machine Learning, Web Development, Data Structures & Algorithms. Currently working on projects involving AI and Image Processing.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-container right fade-in">
+                    <div class="content card">
+                        <h3 class="text-xl font-bold mb-1">Senior Secondary Education</h3>
+                        <p class="text-gray-400 text-sm">Rajasthan Board, Ajmer — 2023</p>
+                        <p class="mt-2 text-gray-300">
+                            Secured 199th position in the state with a strong foundation in Mathematics and Science.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 fade-in">
+            <h2 class="text-3xl font-bold text-center mb-10">Get in Touch</h2>
+            <div class="max-w-xl mx-auto p-8 rounded-lg shadow-xl contact-form-bg">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium mb-1">Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-md bg-gray-700 text-gray-200 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-color" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium mb-1">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-md bg-gray-700 text-gray-200 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-color" required>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full p-3 rounded-md bg-gray-700 text-gray-200 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-color" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary-color text-gray-900 font-bold py-3 rounded-full shadow-lg hover:scale-105 transition-transform duration-300">
+                        Send Message
+                    </button>
+                    <div id="form-message" class="text-center mt-4 hidden"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="scroll-to-top" class="fixed bottom-6 right-6 p-3 bg-primary-color text-gray-900 rounded-full shadow-lg transition-transform duration-300 transform scale-0 hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <footer class="bg-gray-900 py-8 text-center footer-text">
+        <p>&copy; 2025 Sanidhya Sharma. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Typing effect
+        const typedText = document.getElementById('typed-text');
+        const textArray = ["B.Tech Student", "ML Enthusiast", "Frontend Developer", "Problem Solver"];
+        let i = 0, j = 0, currentText = '', isDeleting = false;
+
+        function type() {
+            if(i >= textArray.length) i = 0;
+            const fullText = textArray[i];
+            if(isDeleting) {
+                currentText = fullText.substring(0, j--);
+            } else {
+                currentText = fullText.substring(0, j++);
+            }
+            typedText.innerHTML = currentText;
+            if(!isDeleting && j === fullText.length + 1) { isDeleting = true; setTimeout(type, 1000); return; }
+            if(isDeleting && j === 0) { isDeleting = false; i++; setTimeout(type, 500); return; }
+            setTimeout(type, isDeleting ? 50 : 100);
+        }
+        type();
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+        // Fade in on scroll
+        const faders = document.querySelectorAll('.fade-in');
+        const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const appearOnScroll = new IntersectionObserver((entries, appearOnScroll) => {
+            entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('is-visible'); appearOnScroll.unobserve(entry.target); } });
+        }, appearOptions);
+        faders.forEach(fader => appearOnScroll.observe(fader));
+
+        // Scroll to top
+        const scrollTopBtn = document.getElementById('scroll-to-top');
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 300) scrollTopBtn.classList.add('scale-100'); 
+            else scrollTopBtn.classList.remove('scale-100');
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+        // Theme toggle functionality
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleBtnMobile = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+        const body = document.body;
+
+        function setTheme(theme) {
+            if (theme === 'light') {
+                body.classList.add('theme-light');
+                body.classList.remove('theme-dark');
+                if (themeIcon) themeIcon.className = 'fas fa-moon text-xl';
+                if (themeIconMobile) themeIconMobile.className = 'fas fa-moon text-xl';
+            } else {
+                body.classList.add('theme-dark');
+                body.classList.remove('theme-light');
+                if (themeIcon) themeIcon.className = 'fas fa-sun text-xl';
+                if (themeIconMobile) themeIconMobile.className = 'fas fa-sun text-xl';
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        // Check for saved theme preference or use system preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            setTheme('light');
+        } else {
+            setTheme('dark');
+        }
+
+        // Listen for theme toggle clicks
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                if (body.classList.contains('theme-light')) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            });
+        }
+        if (themeToggleBtnMobile) {
+            themeToggleBtnMobile.addEventListener('click', () => {
+                if (body.classList.contains('theme-light')) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            });
+        }
+
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (!localStorage.getItem('theme')) {
+                setTheme(event.matches ? 'dark' : 'light');
+            }
+        });
+    </script>
+</body>
+</html>
